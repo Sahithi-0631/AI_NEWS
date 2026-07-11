@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Financial Intelligence Platform</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon">▲</div>
+      <h1>NEWS <span class="accent-text">FINANCE</span></h1>
+    </div>
+    
+    <!-- Unified App Navigation -->
+    <nav class="app-nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="news">News</button>
+      <button class="nav-btn" data-tab="chat">AI Chat</button>
+      <button class="nav-btn" data-tab="learning">Learning</button>
+      <button class="nav-btn" data-tab="analyzer">Analyzer</button>
+    </nav>
+
+    <!-- Header Actions (Profile Selector & Notifications Badge) -->
+    <div class="header-actions">
+      <!-- Settings Icon -->
+      <div class="settings-trigger" id="settings-trigger" title="Notification Settings">
+        <span class="settings-icon">⚙️</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-container">
+
+    <!-- =========================================================================
+         1. HOME & MARKET DASHBOARD
+         ========================================================================= -->
+    <section id="tab-dashboard" class="tab-pane active">
+      <div class="dashboard-grid">
+        
+        <!-- Left Side: Market Overview Indices -->
+        <div class="dash-card markets-card span-8">
+          <div class="card-header">
+            <h3>Live Market Indicators</h3>
+            <div class="market-categories">
+              <button class="mkt-cat-btn active" data-cat="all">All</button>
+              <button class="mkt-cat-btn" data-cat="Indian">Indian</button>
+              <button class="mkt-cat-btn" data-cat="Global">Global</button>
+              <button class="mkt-cat-btn" data-cat="Stocks">Stocks</button>
+              <button class="mkt-cat-btn" data-cat="Commodity">Commodities</button>
+              <button class="mkt-cat-btn" data-cat="Crypto">Crypto</button>
+              <button class="mkt-cat-btn" data-cat="Forex">Forex</button>
+            </div>
+          </div>
+          <div class="markets-ticker-grid" id="dashboard-markets-grid">
+            <!-- Dynamic Live Index Cards -->
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Chart -->
+        <div class="dash-card chart-card span-4">
+          <div class="card-header">
+            <h3 id="interactive-chart-title">NIFTY50 Price Trend</h3>
+            <div class="chart-ranges" style="display: flex; align-items: center; gap: 4px;">
+              <button class="range-btn" data-range="1D">1D</button>
+              <button class="range-btn" data-range="1W">1W</button>
+              <button class="range-btn active" data-range="1M">1M</button>
+              <button class="range-btn" data-range="1Y">1Y</button>
+              <button class="range-btn" id="btn-predict-trend" style="background:rgba(168, 85, 247, 0.12);color:#c084fc;border:1px solid rgba(168, 85, 247, 0.3);margin-left:4px;padding:3px 6px;font-size:10px;">🔮 Forecast</button>
+            </div>
+          </div>
+          <div class="chart-container" id="market-chart-viewport" style="position: relative;">
+            <svg id="market-svg-chart" viewBox="0 0 500 200" preserveAspectRatio="none">
+              <!-- Path drawings render dynamically -->
+            </svg>
+            <div id="chart-forecast-banner" style="display: none; position: absolute; bottom: 8px; left: 8px; background: rgba(10, 15, 30, 0.9); border: 1px solid rgba(168, 85, 247, 0.4); padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #e9d5ff; font-family: var(--font-body); pointer-events: none; backdrop-filter: blur(4px);">
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Left: Hot Headlines (News) -->
+        <div class="dash-card span-6">
+          <div class="card-header">
+            <h3>Breaking Finance Headlines</h3>
+            <button class="text-link-btn" id="dash-view-all-news">View Feed →</button>
+          </div>
+          <div class="news-mini-list" id="dashboard-news-list">
+            <!-- Render short article list -->
+          </div>
+        </div>
+
+        <!-- Bottom Middle: Sector Performance & Movers -->
+        <div class="dash-card span-3">
+          <div class="card-header">
+            <h3>Top Gainers & Losers</h3>
+            <div class="movers-selector">
+              <button class="mover-toggle active" id="btn-show-gainers">Gainers</button>
+              <button class="mover-toggle" id="btn-show-losers">Losers</button>
+            </div>
+          </div>
+          <div class="movers-list" id="dashboard-movers-list">
+            <!-- List updates dynamically -->
+          </div>
+        </div>
+
+        <!-- Bottom Right: Sector Weights & Economic Calendar -->
+        <div class="dash-card span-3">
+          <div class="card-header">
+            <h3>Economic Calendar</h3>
+          </div>
+          <div class="calendar-list" id="dashboard-calendar-list">
+            <div class="calendar-item">
+              <div class="cal-date">Jul 06</div>
+              <div class="cal-details">
+                <h4>RBI MPC Meeting Minutes</h4>
+                <span class="cal-impact high">HIGH</span>
+              </div>
+            </div>
+            <div class="calendar-item">
+              <div class="cal-date">Jul 12</div>
+              <div class="cal-details">
+                <h4>US CPI inflation (YoY)</h4>
+                <span class="cal-impact high">HIGH</span>
+              </div>
+            </div>
+            <div class="calendar-item">
+              <div class="cal-date">Jul 15</div>
+              <div class="cal-details">
+                <h4>UK GDP Growth Estimate</h4>
+                <span class="cal-impact medium">MED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. FINANCE NEWS FEED
+         ========================================================================= -->
+    <section id="tab-news" class="tab-pane">
+      <div class="news-layout">
+        <!-- Sidebar filters -->
+        <div class="news-filters-panel">
+          <div class="search-box">
+            <input type="text" id="news-search-input" placeholder="Search news content...">
+          </div>
+          
+          <div class="filter-group">
+            <label>Category</label>
+            <div class="category-pills" id="news-category-pills">
+              <button class="pill active" data-cat-id="">All News</button>
+              <!-- Dynamic Category Pills -->
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Sentiment</label>
+            <select id="news-sentiment-select" class="styled-select">
+              <option value="">All Sentiment</option>
+              <option value="positive">Positive</option>
+              <option value="neutral">Neutral</option>
+              <option value="negative">Negative</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- News grid -->
+        <div class="news-content-area">
+          <div class="news-grid" id="news-articles-grid">
+            <!-- Dynamic Article Cards -->
+          </div>
+          
+          <!-- Infinite Scroll Loader -->
+          <div class="infinite-loader" id="infinite-scroll-trigger">
+            <div class="spinner"></div>
+            <span>Loading additional articles...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. AI CHAT ASSISTANT
+         ========================================================================= -->
+    <section id="tab-chat" class="tab-pane">
+      <div class="chat-layout">
+        <!-- Chat History Sessions Sidebar -->
+        <div class="chat-sidebar">
+          <button class="btn-primary" id="btn-new-chat">+ New Conversation</button>
+          <div class="sidebar-search">
+            <input type="text" id="chat-search-input" placeholder="Search conversations...">
+          </div>
+          <div class="sessions-list" id="chat-sessions-list">
+            <!-- Sessions render dynamically -->
+          </div>
+        </div>
+
+        <!-- Active Chat Window -->
+        <div class="chat-window">
+          <div class="chat-window-header">
+            <h3 id="active-session-title">Financial Advisor Chat</h3>
+            <button class="btn-danger-sm" id="btn-delete-session" style="display: none;">Delete Session</button>
+          </div>
+
+          <!-- Chat messages feed -->
+          <div class="chat-feed" id="chat-feed-box">
+            <!-- Messages render here -->
+          </div>
+
+          <!-- Suggestions shortcuts -->
+          <div class="chat-suggestions-shortcuts">
+            <button class="shortcut-btn">Explain GDP & Inflation</button>
+            <button class="shortcut-btn">RBI Repo Rate impact</button>
+            <button class="shortcut-btn">SEBI guidelines on mutual funds</button>
+            <button class="shortcut-btn">Compare Apple and Nvidia</button>
+          </div>
+
+          <!-- Input bar -->
+          <div class="chat-input-bar">
+            <input type="text" id="chat-user-message" placeholder="Ask about RBI policy, GDP, Inflation, or compare stocks...">
+            <button class="btn-send" id="btn-send-message">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. FINANCE LEARNING CENTER
+         ========================================================================= -->
+    <section id="tab-learning" class="tab-pane">
+      <div class="learning-layout">
+        <!-- Lessons Grid -->
+        <div class="lessons-grid" id="lessons-modules-grid">
+          <!-- Lesson cards -->
+        </div>
+
+        <!-- Active Lesson Modal / Viewer Overlay -->
+        <div class="lesson-viewer-modal" id="lesson-viewer-overlay" style="display: none;">
+          <div class="lesson-modal-content">
+            <span class="close-modal" id="btn-close-lesson">×</span>
+            <div class="lesson-viewer-header">
+              <h2 id="lesson-title">Lesson Title</h2>
+              <div class="lesson-meta-badges">
+                <span class="difficulty-badge" id="lesson-difficulty">Intermediate</span>
+                <span class="category-badge" id="lesson-category">Stock Market</span>
+                <button class="btn-bookmark" id="btn-lesson-bookmark">★ Bookmark</button>
+              </div>
+            </div>
+
+            <!-- Scrollable explanation block -->
+            <div class="lesson-reading-body">
+              <h3>Concept Explanation</h3>
+              <p id="lesson-explanation" class="paragraph-text"></p>
+              
+              <h3>Real-World Example</h3>
+              <div class="example-callout" id="lesson-examples"></div>
+            </div>
+
+            <!-- Quiz block -->
+            <div class="lesson-quiz-section">
+              <h3>Concept Check Quiz</h3>
+              <div class="quiz-question-box" id="quiz-question-container">
+                <!-- Question and answers -->
+              </div>
+              <div class="quiz-footer">
+                <button class="btn-primary" id="btn-submit-quiz">Submit Quiz Answers</button>
+                <div class="quiz-result-banner" id="quiz-feedback-banner" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. FINANCIAL REPORT ANALYZER
+         ========================================================================= -->
+    <section id="tab-analyzer" class="tab-pane">
+      <div class="analyzer-grid">
+        
+        <!-- Left Side: PDF drag drop & Upload list -->
+        <div class="dash-card span-4">
+          <div class="card-header">
+            <h3>Upload PDF Disclosures</h3>
+          </div>
+          <!-- Drag drop zone -->
+          <div class="drag-drop-zone" id="report-drop-zone">
+            <span class="upload-icon">📤</span>
+            <p>Drag & drop financial PDF files here, or <span class="browse-link">click to browse</span></p>
+            <input type="file" id="report-file-input" accept="application/pdf" style="display: none;">
+          </div>
+
+          <div class="card-header border-top">
+            <h3>Audit Reports Database</h3>
+          </div>
+          <div class="uploads-list" id="analyzer-uploads-list">
+            <!-- List of reports -->
+          </div>
+        </div>
+
+        <!-- Right Side: Details / Comparisons -->
+        <div class="dash-card span-8" id="analyzer-analysis-panel">
+          <div class="analysis-tabs-bar">
+            <button class="analysis-tab active" data-view="summary">Executive Summary</button>
+            <button class="analysis-tab" data-view="metrics">Key Financials</button>
+            <button class="analysis-tab" data-view="swot">SWOT Analysis</button>
+            <button class="analysis-tab" data-view="risks">Risks & Opportunities</button>
+            <button class="analysis-tab" data-view="glossary">Financial Glossary</button>
+          </div>
+
+          <div class="analysis-viewport" id="analysis-view-content">
+            <!-- Content renders dynamically when report selected -->
+            <div class="empty-state-notice">
+              <span class="report-large-icon">📋</span>
+              <h3>No Report Selected</h3>
+              <p>Select an uploaded PDF disclosure from the left list to view extracted financial items and AI analysis, or choose multiple reports to run side-by-side comparison overlays.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Report Comparison Modal -->
+      <div class="comparison-modal" id="report-comparison-overlay" style="display: none;">
+        <div class="comparison-content">
+          <span class="close-modal" id="btn-close-comparison">×</span>
+          <h2>Side-by-Side Financial Benchmarking</h2>
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Financial Item</th>
+                  <th id="comp-head-rep1">Report 1</th>
+                  <th id="comp-head-rep2">Report 2</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-table-body">
+                <!-- Comparison results -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Settings modal overlay -->
+    <div class="settings-modal" id="settings-modal-overlay" style="display: none;">
+      <div class="modal-card width-600">
+        <span class="close-modal" id="btn-close-settings">×</span>
+        <h3>Notifications & Dispatch Preferences</h3>
+        <p class="subtitle-text">Configure multi-channel delivery networks for system events and AI summaries.</p>
+        
+        <div class="settings-table-wrapper">
+          <table class="settings-table">
+            <thead>
+              <tr>
+                <th>Alert Category</th>
+                <th>Email Dispatch</th>
+                <th>Push Notification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Daily Finance Digest</td>
+                <td><input type="checkbox" id="pref-digest-email" checked></td>
+                <td><input type="checkbox" id="pref-digest-push" checked></td>
+              </tr>
+              <tr>
+                <td>Breaking News Alerts</td>
+                <td><input type="checkbox" id="pref-news-email" checked></td>
+                <td><input type="checkbox" id="pref-news-push" checked></td>
+              </tr>
+              <tr>
+                <td>Company Financial Alerts</td>
+                <td><input type="checkbox" id="pref-company-email" checked></td>
+                <td><input type="checkbox" id="pref-company-push" checked></td>
+              </tr>
+              <tr>
+                <td>Watchlist Threshold Trigger</td>
+                <td><input type="checkbox" id="pref-watchlist-email" checked></td>
+                <td><input type="checkbox" id="pref-watchlist-push" checked></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn-secondary" id="btn-trigger-test-alert">Dispatch Test Notification</button>
+          <button class="btn-primary" id="btn-save-settings">Save Configurations</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       10. COMMON READING MODE MODAL OVERLAY
+       ========================================================================= -->
+  <div class="reader-modal-overlay" id="news-reader-overlay" style="display: none;">
+    <div class="reader-content-card">
+      <span class="close-modal" id="btn-close-reader">×</span>
+      
+      <!-- Typography Toolbar -->
+      <div class="reader-toolbar">
+        <div class="font-resizers">
+          <button class="toolbar-btn" id="btn-font-dec" title="Decrease Font">A-</button>
+          <button class="toolbar-btn" id="btn-font-inc" title="Increase Font">A+</button>
+        </div>
+        <button class="toolbar-btn" id="btn-reader-bookmark">★ Bookmark</button>
+        <button class="toolbar-btn" id="btn-reader-share">🔗 Share Link</button>
+      </div>
+
+      <div class="reader-split-layout">
+        <!-- Left Side: Original article reading contents -->
+        <div class="article-text-container" id="reader-font-size-target">
+          <div class="article-meta">
+            <span class="category-badge" id="read-category">Category</span>
+            <span class="sentiment-badge" id="read-sentiment">Neutral</span>
+            <span class="read-date" id="read-publish-date">Jul 05, 2026</span>
+          </div>
+          <h2 id="read-title">Article Title</h2>
+          <p class="author-credits">By <span id="read-author">Author</span></p>
+          <div class="article-body-paragraph" id="read-content">
+            <!-- Text content goes here -->
+          </div>
+        </div>
+
+        <!-- Right Side: AI Summary analysis panel -->
+        <div class="article-summary-container">
+          <div class="summary-tab-bar">
+            <button class="summary-tab active" data-section="sum-short">Summary</button>
+            <button class="summary-tab" data-section="sum-takeaways">Takeaways</button>
+            <button class="summary-tab" data-section="sum-metrics">Metrics & Risks</button>
+            <button class="summary-tab" data-section="sum-glossary">Glossary</button>
+            <button class="summary-tab" data-section="sum-history">On This Day</button>
+          </div>
+          
+          <div class="summary-viewport">
+            <div class="summary-panel-pane active" id="sum-pane-sum-short">
+              <h4>Short Executive Summary</h4>
+              <p id="sum-val-short"></p>
+              <h4 class="border-top">Detailed Analysis</h4>
+              <p id="sum-val-detailed"></p>
+            </div>
+            
+            <div class="summary-panel-pane" id="sum-pane-sum-takeaways">
+              <h4>Key Takeaways</h4>
+              <ul id="sum-val-takeaways"></ul>
+            </div>
+            
+            <div class="summary-panel-pane" id="sum-pane-sum-metrics">
+              <h4>Important Numbers</h4>
+              <ul id="sum-val-numbers"></ul>
+              
+              <h4 class="border-top">Market Impact</h4>
+              <p>Direction: <span class="impact-indicator" id="sum-val-impact">neutral</span></p>
+              
+              <h4 class="border-top">Downside Risks</h4>
+              <p id="sum-val-risks"></p>
+              
+              <h4 class="border-top">Upside Opportunities</h4>
+              <ul id="sum-val-opportunities"></ul>
+            </div>
+
+            <div class="summary-panel-pane" id="sum-pane-sum-glossary">
+              <h4>Financial Glossary</h4>
+              <dl id="sum-val-glossary" class="glossary-list"></dl>
+            </div>
+
+            <div class="summary-panel-pane" id="sum-pane-sum-history">
+              <h4>On This Day - Daily Highlights</h4>
+              <p class="subtitle-text" id="read-history-date-label" style="margin-bottom:12px;font-size:12px;color:var(--text-muted);"></p>
+              
+              <h5 style="margin-top:12px;margin-bottom:8px;color:var(--accent-cyan);font-size:13px;font-family:var(--font-heading);">Markets Index Performance</h5>
+              <div class="movers-list" id="read-history-markets" style="margin-bottom:15px;">
+                <!-- Daily index values -->
+              </div>
+
+              <h5 style="margin-top:12px;margin-bottom:8px;color:var(--accent-cyan);font-size:13px;font-family:var(--font-heading);">News & Regulatory Circulars</h5>
+              <div class="news-mini-list" id="read-history-news">
+                <!-- Daily news list -->
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-regenerator-footer">
+            <button class="btn-primary" id="btn-regenerate-news-summary">Regenerate AI Analysis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
